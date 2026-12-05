@@ -1,0 +1,37 @@
+{
+ "casa-1": {
+  "name": "Bienvenida Casa 1 · Bienvenido",
+  "subject": "Bienvenido a Producto Vivo",
+  "preview": "Comida artesanal directo del productor, con envío a todo México. Así puedes pedir.",
+  "html_file": "casa-1.html",
+  "kb": 6.0
+ },
+ "casa-2": {
+  "name": "Bienvenida Casa 2 · Doña Trini",
+  "subject": "100 años de longaniza ahumada con leña",
+  "preview": "Doña Trini y su hija Addy siguen la receta que su papá empezó en 1924 en Valladolid.",
+  "html_file": "casa-2.html",
+  "kb": 6.0
+ },
+ "casa-3": {
+  "name": "Bienvenida Casa 3 · Cómo pedir",
+  "subject": "Envío gratis desde 5 paquetes",
+  "preview": "Express de 1 a 3 días a todo México. Gratis desde 5 paquetes de longaniza.",
+  "html_file": "casa-3.html",
+  "kb": 8.9
+ },
+ "negocio-1": {
+  "name": "Bienvenida Negocio 1 · Lista de precios",
+  "subject": "Tu lista de precios de Producto Vivo",
+  "preview": "Longaniza de Valladolid, recados de Hunukú, queso Edam y salsa de habanero. Precios y envíos.",
+  "html_file": "negocio-1.html",
+  "kb": 11.4
+ },
+ "negocio-2": {
+  "name": "Bienvenida Negocio 2 · Muestras",
+  "subject": "¿Te mando muestras para tu cocina?",
+  "preview": "Prueba la longaniza, los recados y el queso antes de hacer tu primer pedido.",
+  "html_file": "negocio-2.html",
+  "kb": 5.4
+ }
+}
