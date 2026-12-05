@@ -44,6 +44,7 @@ a{color:inherit}html{scroll-padding-top:72px;scroll-behavior:smooth}
 .top nav a{text-decoration:none;padding:10px 0}.top nav a:hover{color:var(--red-tx)}
 .logo{color:var(--red);display:block}
 .burger{display:none}
+.okbar{position:sticky;top:0;z-index:6;display:flex;align-items:center;justify-content:center;gap:14px;padding:12px 16px;background:#015351;color:#fff;text-align:center;font-size:15px}.okbar button{min-height:32px;width:32px;padding:0;border-radius:50%;background:transparent;color:#fff;font-size:20px;line-height:1}
 @media(max-width:700px){
 .top .wrap{position:relative}
 .burger{display:inline-flex;flex-direction:column;justify-content:center;gap:5px;width:48px;height:48px;padding:0 12px;border-radius:12px;background:transparent;color:var(--ink);min-height:0}
@@ -257,6 +258,7 @@ MN.addEventListener('click',e=>{if(e.target.closest('a'))menu(false)});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&MN.classList.contains('open')){menu(false);BG.focus()}});
 document.addEventListener('click',e=>{if(MN.classList.contains('open')&&!e.target.closest('.top'))menu(false)});
 const RF=document.getElementById('registro');
+if(new URLSearchParams(location.search).has('confirmado')){const n=document.createElement('div');n.className='okbar';n.setAttribute('role','status');n.innerHTML='<b>¡Gracias! Tu suscripción quedó confirmada.</b><button type="button" aria-label="Cerrar">×</button>';document.body.prepend(n);n.querySelector('button').onclick=()=>n.remove();history.replaceState(null,'',location.pathname)}
 const setMode=()=>{const biz=RF.TIPO_CLIENTE.value==='2';RF.querySelector('.biz').hidden=!biz;
   for(const n of ['EMPRESA','TIPO_NEGOCIO']) RF.elements[n].required=biz;
   document.getElementById('f-sub').textContent=biz?'Te enviamos nuestra lista de precios.':'Recetas y avisos de envío.';
@@ -278,7 +280,7 @@ for(const f of document.querySelectorAll('form[data-brevo]')){
     d.set('locale','es');d.set('html_type','simple');
     b.disabled=true;
     try{await fetch(url+(url.includes('?')?'&':'?')+'isAjax=1',{method:'POST',body:d,mode:'no-cors'});
-      m.textContent=RF.TIPO_CLIENTE.value==='2'?'Listo. En unos minutos te llega nuestra lista de precios a tu correo.':'Listo. Ya estás suscrito; revisa tu correo.';
+      m.textContent=RF.TIPO_CLIENTE.value==='2'?'Casi listo. Te mandamos un correo: confírmalo y enseguida te llega nuestra lista de precios.':'Casi listo. Te mandamos un correo para que confirmes tu suscripción.';
       m.classList.add('on');f.reset();setMode();
     }catch(err){m.textContent='No se pudo enviar. Intenta de nuevo o escríbenos por WhatsApp.';m.classList.add('on')}
     b.disabled=false;
