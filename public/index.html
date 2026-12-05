@@ -244,9 +244,9 @@ const P=[
  {c:'#FBF8F3',i:'#DA3A1E',t:'Longaniza de Valladolid',n:'Enchilada',w:'la longaniza de Valladolid enchilada',f:'productos/longaniza.jpg',p:'Paquete de 10 tiras al vacío · 2.5 kg',v:'$450/kg',g:1},
  {c:'#F8B110',i:'#DA3A1E',t:'Salsa',n:'Habanero confitado',w:'la salsa de habanero confitado',p:'Frasco de 250 ml',v:'$175'},
  {c:'#015351',t:'',n:'Queso Edam',w:'el queso Edam',f:'productos/queso-edam.jpg',p:'Caja de 6 bolas de 1.5 kg',v:'$850/pz · $4,500 la caja'},
- {c:'#DA3A1E',t:'De Hunukú',n:'Recado rojo',w:'el recado rojo',f:'productos/recado-rojo.jpg',p:'Bolsa de 1 kg',v:'$480/kg'},
- {c:'#1E1B18',t:'De Hunukú',n:'Recado negro',w:'el recado negro',f:'productos/recado-negro.jpg',p:'Bolsa de 1 kg',v:'$600/kg'},
- {c:'#FBF8F3',i:'#015351',t:'De Hunukú',n:'Recado blanco',w:'el recado blanco',f:'productos/recado-blanco.jpg',p:'Bolsa de 1 kg',v:'$520/kg'}
+ {c:'#DA3A1E',t:'De Hunukú',n:'Recado rojo',w:'el recado rojo',f:'productos/recado-rojo.jpg',p:'Bolsa de 1 kg',v:'$350/kg'},
+ {c:'#1E1B18',t:'De Hunukú',n:'Recado negro',w:'el recado negro',f:'productos/recado-negro.jpg',p:'Bolsa de 1 kg',v:'$480/kg'},
+ {c:'#FBF8F3',i:'#015351',t:'De Hunukú',n:'Recado blanco',w:'el recado blanco',f:'productos/recado-blanco.jpg',p:'Bolsa de 1 kg',v:'$400/kg'}
 ];
 document.getElementById('prods').innerHTML=P.map(x=>`<article class="box prod"><div class="ph">${x.f?`<img src="${x.f}" alt="${(x.t?x.t+' ':'')+x.n}" loading="lazy">`:'<span>Foto</span>'}</div><span class="dot" style="background:${x.c}${x.c==='#FBF8F3'?';box-shadow:0 0 0 4px var(--card),inset 0 0 0 2px var(--ring)':';box-shadow:0 0 0 4px var(--card),inset 0 0 0 2px light-dark(transparent,#4A443D)'}"><svg width="30" height="30" aria-hidden="true"><use href="#iso" fill="${x.i||'#fff'}"/></svg></span>${x.t?'<span class="tag">'+x.t+'</span>':''}<h3>${x.n}</h3><span class="pres">${x.p}</span>${x.g?'<span class="badge">Envío gratis desde 5 paquetes</span>':''}<span class="price">${x.v}</span><a class="wa" href="https://wa.me/523332507358?text=${encodeURIComponent('Hola, me interesa '+x.w+'.')}" target="_blank" rel="noopener">Pedir por WhatsApp</a></article>`).join('');
 const E=[[1,'10 pz · 2.5 kg','$1,000','$490','$1,490'],[2,'20 pz · 5 kg','$2,000','$690','$2,690'],[3,'30 pz · 7.5 kg','$3,000','$950','$3,950'],[4,'40 pz · 10 kg','$4,000','$950','$4,950'],[5,'50 pz · 12.5 kg','$5,000','Gratis','$5,000']];
