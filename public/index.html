@@ -41,10 +41,25 @@ a{color:inherit}html{scroll-padding-top:72px;scroll-behavior:smooth}
 .top nav{display:flex;flex-wrap:wrap;gap:4px 18px;font-weight:500;font-size:15px}
 .top nav a{text-decoration:none;padding:10px 0}.top nav a:hover{color:var(--red-tx)}
 .logo{color:var(--red);display:block}
+.burger{display:none}
+@media(max-width:700px){
+.top .wrap{position:relative}
+.burger{display:inline-flex;flex-direction:column;justify-content:center;gap:5px;width:48px;height:48px;padding:0 12px;border-radius:12px;background:transparent;color:var(--ink);min-height:0}
+.burger:hover{filter:none;background:var(--tint)}
+.burger span{display:block;height:2px;border-radius:2px;background:currentColor;transition:transform .2s,opacity .2s}
+.burger[aria-expanded=true] span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.burger[aria-expanded=true] span:nth-child(2){opacity:0}
+.burger[aria-expanded=true] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.top nav{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:0;background:var(--bg);border-bottom:1px solid var(--line);box-shadow:0 12px 24px rgba(0,0,0,.08);padding:4px 0 10px}
+.top nav.open{display:flex}
+.top nav a{padding:14px max(5vw,16px);font-size:18px;font-weight:600;text-align:center;border-top:1px solid var(--line)}
+.top nav a:first-child{border-top:0}
+}
 </style>
 <header class="top"><div class="wrap">
   <a href="#inicio" aria-label="Producto Vivo, inicio" class="logo"><svg width="64" height="64"><use href="#imago" fill="currentColor"/></svg></a>
-  <nav aria-label="Secciones"><a href="#productos">Productos</a><a href="#envios">Envíos</a><a href="#mayoreo">Mayoreo</a><a href="#suscribete">Suscríbete</a></nav>
+  <button class="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Abrir menú"><span></span><span></span><span></span></button>
+  <nav id="menu" aria-label="Secciones"><a href="#productos">Productos</a><a href="#envios">Envíos</a><a href="#mayoreo">Mayoreo</a><a href="#suscribete">Suscríbete</a></nav>
 </div></header>
 
 <style>
@@ -233,6 +248,12 @@ const P=[
 document.getElementById('prods').innerHTML=P.map(x=>`<article class="box prod"><div class="ph">${x.f?`<img src="${x.f}" alt="${(x.t?x.t+' ':'')+x.n}" loading="lazy">`:'<span>Foto</span>'}</div><span class="dot" style="background:${x.c}${x.c==='#FBF8F3'?';box-shadow:0 0 0 4px var(--card),inset 0 0 0 2px var(--ring)':';box-shadow:0 0 0 4px var(--card),inset 0 0 0 2px light-dark(transparent,#4A443D)'}"><svg width="30" height="30" aria-hidden="true"><use href="#iso" fill="${x.i||'#fff'}"/></svg></span>${x.t?'<span class="tag">'+x.t+'</span>':''}<h3>${x.n}</h3><span class="pres">${x.p}</span>${x.g?'<span class="badge">Envío gratis desde 5 paquetes</span>':''}<span class="price">${x.v}</span><a class="wa" href="https://wa.me/523332507358?text=${encodeURIComponent('Hola, me interesa '+x.w+'.')}" target="_blank" rel="noopener">Pedir por WhatsApp</a></article>`).join('');
 const E=[[1,'10 pz · 2.5 kg','$1,000','$490','$1,490'],[2,'20 pz · 5 kg','$2,000','$690','$2,690'],[3,'30 pz · 7.5 kg','$3,000','$950','$3,950'],[4,'40 pz · 10 kg','$4,000','$950','$4,950'],[5,'50 pz · 12.5 kg','$5,000','Gratis','$5,000']];
 document.getElementById('envio').innerHTML=E.map(r=>`<tr${r[3]==='Gratis'?' class="free-row"':''}><td>${r[0]}</td><td>${r[1]}</td><td${r[3]==='Gratis'?' class="free"':''}>${r[3]}</td></tr>`).join('');
+const BG=document.querySelector('.burger'),MN=document.getElementById('menu');
+const menu=o=>{MN.classList.toggle('open',o);BG.setAttribute('aria-expanded',o);BG.setAttribute('aria-label',o?'Cerrar menú':'Abrir menú')};
+BG.addEventListener('click',()=>menu(BG.getAttribute('aria-expanded')!=='true'));
+MN.addEventListener('click',e=>{if(e.target.closest('a'))menu(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&MN.classList.contains('open')){menu(false);BG.focus()}});
+document.addEventListener('click',e=>{if(MN.classList.contains('open')&&!e.target.closest('.top'))menu(false)});
 const RF=document.getElementById('registro');
 const setMode=()=>{const biz=RF.TIPO_CLIENTE.value==='Negocio';RF.querySelector('.biz').hidden=!biz;
   for(const n of ['EMPRESA','TIPO_NEGOCIO']) RF.elements[n].required=biz;
