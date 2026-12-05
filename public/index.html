@@ -242,11 +242,23 @@ for(const r of RF.querySelectorAll('input[name=TIPO_CLIENTE]')) r.addEventListen
 setMode();
 for(const a of document.querySelectorAll('a[href="#mayoreo"]')) a.addEventListener('click',()=>{RF.querySelector('input[value=Negocio]').checked=true;setMode();});
 for(const f of document.querySelectorAll('form[data-brevo]')){
-  const url=f.dataset.brevo; if(url) f.action=url;
-  f.addEventListener('submit',e=>{
-    const m=f.querySelector('.msg');
-    if(!f.checkValidity()){e.preventDefault();f.reportValidity();return}
-    if(!f.action||!url){e.preventDefault();m.textContent='Gracias. Estamos terminando de conectar este formulario; muy pronto podrás registrarte aquí.';m.classList.add('on');}
+  const url=f.dataset.brevo;
+  f.addEventListener('submit',async e=>{
+    e.preventDefault();
+    const m=f.querySelector('.msg'),b=f.querySelector('button');
+    if(!f.checkValidity()){f.reportValidity();return}
+    if(!url){m.textContent='Gracias. Estamos terminando de conectar este formulario; muy pronto podrás registrarte aquí.';m.classList.add('on');return}
+    const d=new FormData(f);
+    if(f.querySelector('.biz')?.hidden){d.delete('EMPRESA');d.delete('TIPO_NEGOCIO');d.delete('VOLUMEN')}
+    let w=(d.get('WHATSAPP')||'').replace(/\D/g,'');
+    if(!w)d.delete('WHATSAPP');else{if(w.length===10)w='52'+w;d.set('WHATSAPP','+'+w)}
+    d.set('locale','es');d.set('html_type','simple');
+    b.disabled=true;
+    try{await fetch(url+(url.includes('?')?'&':'?')+'isAjax=1',{method:'POST',body:d,mode:'no-cors'});
+      m.textContent=RF.TIPO_CLIENTE.value==='Negocio'?'Listo. Revisa tu correo: ahí te llega nuestra lista de precios.':'Listo. Revisa tu correo para confirmar tu suscripción.';
+      m.classList.add('on');f.reset();setMode();
+    }catch(err){m.textContent='No se pudo enviar. Intenta de nuevo o escríbenos por WhatsApp.';m.classList.add('on')}
+    b.disabled=false;
   });
 }
 }
