@@ -2,6 +2,8 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-46Y33BLQ5F"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-46Y33BLQ5F');</script>
 <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-MCCH5JFM');</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="only light">
@@ -272,7 +274,7 @@ MN.addEventListener('click',e=>{if(e.target.closest('a'))menu(false)});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&MN.classList.contains('open')){menu(false);BG.focus()}});
 document.addEventListener('click',e=>{if(MN.classList.contains('open')&&!e.target.closest('.top'))menu(false)});
 window.dataLayer=window.dataLayer||[];
-document.addEventListener('click',e=>{const a=e.target.closest('a[href*="wa.me"]');if(!a)return;const c=a.closest('.prod');dataLayer.push({event:'whatsapp_click',producto:c?c.querySelector('h3').textContent:'general'})});
+document.addEventListener('click',e=>{const a=e.target.closest('a[href*="wa.me"]');if(!a)return;const c=a.closest('.prod');const pr=c?c.querySelector('h3').textContent:'general';dataLayer.push({event:'whatsapp_click',producto:pr});gtag('event','whatsapp_click',{producto:pr})});
 const RF=document.getElementById('registro');
 if(new URLSearchParams(location.search).has('confirmado')){const n=document.createElement('div');n.className='okbar';n.setAttribute('role','status');n.innerHTML='<b>¡Gracias! Tu suscripción quedó confirmada.</b><button type="button" aria-label="Cerrar">×</button>';document.body.prepend(n);n.querySelector('button').onclick=()=>n.remove();history.replaceState(null,'',location.pathname)}
 const setMode=()=>{const biz=RF.TIPO_CLIENTE.value==='2';RF.querySelector('.biz').hidden=!biz;
@@ -296,7 +298,7 @@ for(const f of document.querySelectorAll('form[data-brevo]')){
     d.set('locale','es');d.set('html_type','simple');
     b.disabled=true;
     try{await fetch(url+(url.includes('?')?'&':'?')+'isAjax=1',{method:'POST',body:d,mode:'no-cors'});
-      dataLayer.push({event:'generate_lead',tipo_cliente:RF.TIPO_CLIENTE.value==='2'?'negocio':'casa'});m.textContent=RF.TIPO_CLIENTE.value==='2'?'Casi listo. Te mandamos un correo: confírmalo y enseguida te llega nuestra lista de precios.':'Casi listo. Te mandamos un correo para que confirmes tu suscripción.';
+      {const tc=RF.TIPO_CLIENTE.value==='2'?'negocio':'casa';dataLayer.push({event:'generate_lead',tipo_cliente:tc});gtag('event','generate_lead',{tipo_cliente:tc});}m.textContent=RF.TIPO_CLIENTE.value==='2'?'Casi listo. Te mandamos un correo: confírmalo y enseguida te llega nuestra lista de precios.':'Casi listo. Te mandamos un correo para que confirmes tu suscripción.';
       m.classList.add('on');f.reset();setMode();
     }catch(err){m.textContent='No se pudo enviar. Intenta de nuevo o escríbenos por WhatsApp.';m.classList.add('on')}
     b.disabled=false;
