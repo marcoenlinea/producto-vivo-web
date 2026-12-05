@@ -197,10 +197,10 @@ button:hover{filter:brightness(1.08)}
 <section class="band forms" id="suscribete"><div class="wrap">
   <h2>Suscríbete</h2>
   <p class="lead">Para tu casa o para tu negocio.</p>
-  <form class="box one" id="registro" data-brevo="" method="POST" novalidate>
+  <form class="box one" id="registro" data-brevo="https://16499696.sibforms.com/serve/MUIFAAbcq43V2g1Zjs2Xcvo-af9RZoQJGNjZ-2wDcEm0Xl0duefZ-ZXZtyOW9d-i7ZuvOlxDfjZtWDhRaR6lEiVyZQC6GsVK6MEJl21IMIfV5sqdYN5vpCys_HfshRiGMMwZIOAZIjSzHeqYlaq7iJw9CnGM9TSU32gBjchRKH3_0YJRGj5M_IWXOHNHbNFn9LNYXivxbXi4jUOK-g==" method="POST" novalidate>
     <fieldset class="seg" id="mayoreo" aria-label="¿Para quién es?">
-      <label><input type="radio" name="TIPO_CLIENTE" value="Casa" checked><span>Para mi casa</span></label>
-      <label><input type="radio" name="TIPO_CLIENTE" value="Negocio"><span>Para mi negocio</span></label>
+      <label><input type="radio" name="TIPO_CLIENTE" value="1" checked><span>Para mi casa</span></label>
+      <label><input type="radio" name="TIPO_CLIENTE" value="2"><span>Para mi negocio</span></label>
     </fieldset>
     <p class="sub" id="f-sub">Recetas y avisos de envío.</p>
     <div class="row2">
@@ -214,9 +214,9 @@ button:hover{filter:brightness(1.08)}
     <div class="biz" hidden>
       <div class="row2">
         <label>Negocio<input name="EMPRESA" autocomplete="organization"></label>
-        <label>Tipo de negocio<select name="TIPO_NEGOCIO"><option value="">Elige uno</option><option>Hotel</option><option>Restaurante</option><option>Café</option><option>Tienda o deli</option><option>Otro</option></select></label>
+        <label>Tipo de negocio<select name="TIPO_NEGOCIO"><option value="">Elige uno</option><option value="1">Hotel</option><option value="2">Restaurante</option><option value="3">Café</option><option value="4">Tienda o deli</option><option value="5">Otro</option></select></label>
       </div>
-      <label>Compra estimada al mes<select name="VOLUMEN"><option value="">Elige un rango</option><option>Menos de $3,000</option><option>$3,000 a $7,000</option><option>Más de $7,000</option></select></label>
+      <label>Compra estimada al mes<select name="VOLUMEN"><option value="">Elige un rango</option><option value="1">Menos de $3,000</option><option value="2">$3,000 a $7,000</option><option value="3">Más de $7,000</option></select></label>
     </div>
     <label class="chk"><input type="checkbox" name="OPT_IN" value="1" required><span>Acepto recibir correos de Producto Vivo y el <a href="#aviso">aviso de privacidad</a>.</span></label>
     <input class="hp" name="email_address_check" tabindex="-1" autocomplete="off" aria-hidden="true">
@@ -257,13 +257,13 @@ MN.addEventListener('click',e=>{if(e.target.closest('a'))menu(false)});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&MN.classList.contains('open')){menu(false);BG.focus()}});
 document.addEventListener('click',e=>{if(MN.classList.contains('open')&&!e.target.closest('.top'))menu(false)});
 const RF=document.getElementById('registro');
-const setMode=()=>{const biz=RF.TIPO_CLIENTE.value==='Negocio';RF.querySelector('.biz').hidden=!biz;
+const setMode=()=>{const biz=RF.TIPO_CLIENTE.value==='2';RF.querySelector('.biz').hidden=!biz;
   for(const n of ['EMPRESA','TIPO_NEGOCIO']) RF.elements[n].required=biz;
   document.getElementById('f-sub').textContent=biz?'Te enviamos nuestra lista de precios.':'Recetas y avisos de envío.';
   document.getElementById('f-btn').textContent=biz?'Quiero la lista de precios':'Suscribirme';};
 for(const r of RF.querySelectorAll('input[name=TIPO_CLIENTE]')) r.addEventListener('change',setMode);
 setMode();
-for(const a of document.querySelectorAll('a[href="#mayoreo"]')) a.addEventListener('click',()=>{RF.querySelector('input[value=Negocio]').checked=true;setMode();});
+for(const a of document.querySelectorAll('a[href="#mayoreo"]')) a.addEventListener('click',()=>{RF.querySelector('input[name=TIPO_CLIENTE][value="2"]').checked=true;setMode();});
 for(const f of document.querySelectorAll('form[data-brevo]')){
   const url=f.dataset.brevo;
   f.addEventListener('submit',async e=>{
@@ -274,11 +274,11 @@ for(const f of document.querySelectorAll('form[data-brevo]')){
     const d=new FormData(f);
     if(f.querySelector('.biz')?.hidden){d.delete('EMPRESA');d.delete('TIPO_NEGOCIO');d.delete('VOLUMEN')}
     let w=(d.get('WHATSAPP')||'').replace(/\D/g,'');
-    if(!w)d.delete('WHATSAPP');else{if(w.length===10)w='52'+w;d.set('WHATSAPP','+'+w)}
+    if(!w)d.delete('WHATSAPP');else{if(w.length===12&&w.startsWith('52'))w=w.slice(2);d.set('WHATSAPP__COUNTRY_CODE','+52');d.set('WHATSAPP',w)}
     d.set('locale','es');d.set('html_type','simple');
     b.disabled=true;
     try{await fetch(url+(url.includes('?')?'&':'?')+'isAjax=1',{method:'POST',body:d,mode:'no-cors'});
-      m.textContent=RF.TIPO_CLIENTE.value==='Negocio'?'Listo. Revisa tu correo: ahí te llega nuestra lista de precios.':'Listo. Revisa tu correo para confirmar tu suscripción.';
+      m.textContent=RF.TIPO_CLIENTE.value==='2'?'Listo. En unos minutos te llega nuestra lista de precios a tu correo.':'Listo. Ya estás suscrito; revisa tu correo.';
       m.classList.add('on');f.reset();setMode();
     }catch(err){m.textContent='No se pudo enviar. Intenta de nuevo o escríbenos por WhatsApp.';m.classList.add('on')}
     b.disabled=false;
